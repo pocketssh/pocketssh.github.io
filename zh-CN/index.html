@@ -23,28 +23,28 @@
 <div class="actions"><a class="primary" href="#download">下载 PocketSSH ↓</a><a href="#sync">了解加密同步 ↓</a></div></div>
 <div class="window" id="workspace">
 <div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">交互演示</span></div>
-<div class="inner"><aside><strong>工作区</strong><small>⌄　生产环境</small><button data-tab="0" aria-pressed="true"><s>›_</s>跳板机</button><button data-tab="1" aria-pressed="false"><s>▤</s>订单库</button><button data-tab="2" aria-pressed="false"><s>M</s>排查手册</button><button data-tab="3" aria-pressed="false"><s>◷</s>管理后台</button></aside>
+<div class="inner"><aside><strong>工作区</strong><small>⌄　生产环境</small><button data-tab="0" aria-pressed="true"><s>›_</s>应用服务器</button><button data-tab="1" aria-pressed="false"><s>▤</s>订单库</button><button data-tab="2" aria-pressed="false"><s>M</s>排查手册</button><button data-tab="3" aria-pressed="false"><s>◷</s>管理后台</button></aside>
 <div class="work"><div class="tabs"><button data-tab="0" aria-pressed="true"><s>›_</s>SSH</button><button data-tab="1" aria-pressed="false"><s>▤</s>PostgreSQL</button><button data-tab="2" aria-pressed="false"><s>M</s>Markdown</button><button data-tab="3" aria-pressed="false"><s>◷</s>TOTP</button></div>
-<div class="pane" ><pre><b>ops@bastion</b> <i>~</i> $ systemctl status orders-api
+<div class="pane" ><pre><b>ops@app-01</b> <i>~</i> $ systemctl status orders-api
 <b>●</b> orders-api.service — Orders API
   Active: <b>active (running)</b>
   Memory: 84.2 MB
 
-<b>ops@bastion</b> <i>~</i> $ tail -3 orders.log
+<b>ops@app-01</b> <i>~</i> $ tail -3 orders.log
 <span>10:14:03</span>  GET  /orders   <b>200</b>   18ms
 <span>10:14:06</span>  POST /orders   <b>201</b>   26ms
 <span>10:14:08</span>  GET  /health   <b>200</b>    4ms
 
-<b>ops@bastion</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
+<b>ops@app-01</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
 <i>FROM</i> orders
 <i>GROUP BY</i> status;</pre><table><tr><th>status</th><th>count</th></tr><tr><td>paid</td><td>128</td></tr><tr><td>pending</td><td>4</td></tr><tr><td>failed</td><td>0</td></tr></table></div><div class="pane" hidden><h3>订单服务排查手册</h3><p>✓ 检查接口进程</p><pre>systemctl status orders-api</pre><p>✓ 核对支付状态</p><pre>SELECT status, COUNT(*) FROM orders
 GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane" hidden><div class="code">管理后台<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>示例验证码 · 剩余 18 秒</small></div></div>
 </div></div></div></section>
-<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　连接跳板机查看服务状态。两端都支持 ZMODEM 传输，Mac 还可以从访达拖入文件，通过 SFTP 上传。</p><p hidden><strong>PostgreSQL</strong>　复用跳板机建立 PostgreSQL 隧道。默认只读，当前页查询结果可以导出为 CSV。</p><p hidden><strong>Markdown</strong>　把命令、SQL 和截图放在相关主机旁。实时编辑和源码模式都可以离线使用。</p><p hidden><strong>TOTP</strong>　在本机识别二维码，离线生成动态验证码。请为账号保留独立的备用登录方式。</p></div>
+<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　连接应用服务器查看服务状态。两端都支持 ZMODEM 传输，Mac 还可以从访达拖入文件，通过 SFTP 上传。</p><p hidden><strong>PostgreSQL</strong>　使用保存的 SSH 连接访问 PostgreSQL。默认只读，当前页查询结果可以导出为 CSV。</p><p hidden><strong>Markdown</strong>　把命令、SQL 和截图放在相关主机旁。实时编辑和源码模式都可以离线使用。</p><p hidden><strong>TOTP</strong>　在本机识别二维码，离线生成动态验证码。请为账号保留独立的备用登录方式。</p></div>
 <section id="sync">
 <div class="sync-copy">
 <h2>同一个工作区，<br>用你自己的云。</h2>
-<p>在 Mac 上保存跳板机和排查手册。同步后，拿起手机就能查阅手册，用保存的凭据新建 SSH 会话。</p>
+<p>在 Mac 上保存应用服务器的连接配置和排查手册。同步后，拿起手机就能查阅手册，用保存的凭据新建 SSH 会话。</p>
 <div class="providers" aria-label="存储配置" role="group">
 <button aria-pressed="true" data-provider="0">S3</button><button aria-pressed="false" data-provider="1">Cloudflare R2</button><button aria-pressed="false" data-provider="2">OneDrive</button>
 </div>
@@ -54,9 +54,9 @@ GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane"
 <a href="https://github.com/firzen/PocketSSH/blob/main/README.zh-CN.md#加密同步">查看同步指南 ↗</a>
 </div>
 <div class="flow">
-<div class="device"><b>macOS</b><div><span>SSH</span>跳板机</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
+<div class="device"><b>macOS</b><div><span>SSH</span>应用服务器</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
 <div class="bridge"><strong>S3</strong><span>⟷</span>加密同步</div>
-<div class="device"><b>Android</b><div><span>SSH</span>跳板机</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
+<div class="device"><b>Android</b><div><span>SSH</span>应用服务器</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
 </div>
 </section>
 <section class="pair"><article><h2>随手查阅运维便签</h2><p>在 Mac 上用 Markdown 整理排查步骤。同步到手机后，离线也能查到那条关键命令。</p>

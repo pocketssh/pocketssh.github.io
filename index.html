@@ -23,28 +23,28 @@
 <div class="actions"><a class="primary" href="#download">Download PocketSSH ↓</a><a href="#sync">Explore sync ↓</a></div></div>
 <div class="window" id="workspace">
 <div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">Interactive demo</span></div>
-<div class="inner"><aside><strong>Workspace</strong><small>⌄　Production</small><button data-tab="0" aria-pressed="true"><s>›_</s>Bastion</button><button data-tab="1" aria-pressed="false"><s>▤</s>Orders</button><button data-tab="2" aria-pressed="false"><s>M</s>Runbook</button><button data-tab="3" aria-pressed="false"><s>◷</s>Console</button></aside>
+<div class="inner"><aside><strong>Workspace</strong><small>⌄　Production</small><button data-tab="0" aria-pressed="true"><s>›_</s>App server</button><button data-tab="1" aria-pressed="false"><s>▤</s>Orders</button><button data-tab="2" aria-pressed="false"><s>M</s>Runbook</button><button data-tab="3" aria-pressed="false"><s>◷</s>Console</button></aside>
 <div class="work"><div class="tabs"><button data-tab="0" aria-pressed="true"><s>›_</s>SSH</button><button data-tab="1" aria-pressed="false"><s>▤</s>PostgreSQL</button><button data-tab="2" aria-pressed="false"><s>M</s>Markdown</button><button data-tab="3" aria-pressed="false"><s>◷</s>TOTP</button></div>
-<div class="pane" ><pre><b>ops@bastion</b> <i>~</i> $ systemctl status orders-api
+<div class="pane" ><pre><b>ops@app-01</b> <i>~</i> $ systemctl status orders-api
 <b>●</b> orders-api.service — Orders API
   Active: <b>active (running)</b>
   Memory: 84.2 MB
 
-<b>ops@bastion</b> <i>~</i> $ tail -3 orders.log
+<b>ops@app-01</b> <i>~</i> $ tail -3 orders.log
 <span>10:14:03</span>  GET  /orders   <b>200</b>   18ms
 <span>10:14:06</span>  POST /orders   <b>201</b>   26ms
 <span>10:14:08</span>  GET  /health   <b>200</b>    4ms
 
-<b>ops@bastion</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
+<b>ops@app-01</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
 <i>FROM</i> orders
 <i>GROUP BY</i> status;</pre><table><tr><th>status</th><th>count</th></tr><tr><td>paid</td><td>128</td></tr><tr><td>pending</td><td>4</td></tr><tr><td>failed</td><td>0</td></tr></table></div><div class="pane" hidden><h3>Order service checks</h3><p>✓ Check the API process</p><pre>systemctl status orders-api</pre><p>✓ Review payment status</p><pre>SELECT status, COUNT(*) FROM orders
 GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>Example code · 18 seconds left</small></div></div>
 </div></div></div></section>
-<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on a jump host. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Reuse the jump host for a PostgreSQL tunnel. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
+<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on the app server. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Connect to PostgreSQL using a saved SSH connection. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
 <section id="sync">
 <div class="sync-copy">
 <h2>One workspace.<br>Your own cloud.</h2>
-<p>Save a jump host and a runbook on your Mac. After sync, open the runbook on Android and start a new SSH session with the saved credentials.</p>
+<p>Save an app server connection and a runbook on your Mac. After sync, open the runbook on Android and start a new SSH session with the saved credentials.</p>
 <div class="providers" aria-label="Storage setup" role="group">
 <button aria-pressed="true" data-provider="0">S3</button><button aria-pressed="false" data-provider="1">Cloudflare R2</button><button aria-pressed="false" data-provider="2">OneDrive</button>
 </div>
@@ -54,9 +54,9 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 <a href="https://github.com/firzen/PocketSSH/blob/main/README.md#encrypted-sync">Sync setup guide ↗</a>
 </div>
 <div class="flow">
-<div class="device"><b>macOS</b><div><span>SSH</span>Bastion</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
+<div class="device"><b>macOS</b><div><span>SSH</span>App server</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
 <div class="bridge"><strong>S3</strong><span>⟷</span>Encrypted sync</div>
-<div class="device"><b>Android</b><div><span>SSH</span>Bastion</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
+<div class="device"><b>Android</b><div><span>SSH</span>App server</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
 </div>
 </section>
 <section class="pair"><article><h2>Markdown runbooks</h2><p>Write a checklist on your Mac. Sync it to your phone and look up the exact command, even offline.</p>
