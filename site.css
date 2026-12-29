@@ -107,3 +107,12 @@ pre{font-size:clamp(10px,2.95vw,14px)}.sample{right:10px;font-size:10px}.lights{
 @media(max-width:1060px){#sync{grid-template-columns:1fr;gap:28px;max-width:720px}.setup{min-height:0}.flow{padding:42px 6%}.device{max-width:210px}}
 @media(max-width:590px){.flow{flex-direction:column;padding:22px 14px}.device{width:100%;max-width:none;padding:12px;display:grid;grid-template-columns:1fr 1fr}.device b{grid-column:1/-1;margin-bottom:6px;padding-bottom:6px}.device div{font-size:12px}.device span{font-size:10px;width:32px}.bridge{width:auto;display:flex;align-items:center;gap:12px}.bridge span{transform:rotate(90deg)}.bridge strong{min-height:0}.providers button{font-size:13px;padding:9px}#sync{margin-bottom:48px}}
 @media(max-width:375px){.device{grid-template-columns:1fr}}
+.show-qr,dialog button{margin:14px auto 0;background:#2156db;color:white;border-radius:9px;padding:8px 16px}
+.paper .show-qr{margin-left:0}
+.paper meter{margin:0 0 6px}
+.code{padding-top:12px}
+dialog{border:none;border-radius:18px;padding:26px;width:min(380px,92%);color:#152641;text-align:center}
+dialog::backdrop{background:#07162bc2}
+#qr svg{display:block;width:min(240px,100%);height:auto;margin:auto}
+dialog strong{font:600 30px monospace}
+dialog p{margin-top:12px;font-size:14px}

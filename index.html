@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://pocketssh.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://pocketssh.github.io/zh-CN/">
 <link rel="stylesheet" href="./site.css">
+<script defer src="./vendor/qrcode.js"></script>
 <script defer src="./site.js"></script>
 </head>
 <body>
@@ -38,7 +39,8 @@
 <b>ops@app-01</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
 <i>FROM</i> orders
 <i>GROUP BY</i> status;</pre><table><tr><th>status</th><th>count</th></tr><tr><td>paid</td><td>128</td></tr><tr><td>pending</td><td>4</td></tr><tr><td>failed</td><td>0</td></tr></table></div><div class="pane" hidden><h3>Order service checks</h3><p>✓ Check the API process</p><pre>systemctl status orders-api</pre><p>✓ Review payment status</p><pre>SELECT status, COUNT(*) FROM orders
-GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>Example code · 18 seconds left</small></div></div>
+GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong class="otp">••• •••</strong><meter min="0" max="30" value="0" aria-label="Seconds left"></meter><small class="expiry"></small>
+<button class="show-qr" aria-haspopup="dialog">Generate QR code</button></div></div>
 </div></div></div></section>
 <div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on the app server. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Connect to PostgreSQL using a saved SSH connection. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
 <section id="sync">
@@ -61,8 +63,9 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 </section>
 <section class="pair"><article><h2>Markdown runbooks</h2><p>Write a checklist on your Mac. Sync it to your phone and look up the exact command, even offline.</p>
 <div class="paper"><b>Order service checks</b><br>✓ Review server logs<code>systemctl status orders-api</code>□ Verify payment status</div></article>
-<article><h2>Offline TOTP codes</h2><p>Scan a QR code locally. Copy a fresh code when signing in, even without a network connection.</p>
-<div class="paper">Admin console<strong>482 916</strong><small>Example code · 18 seconds left</small></div></article></section>
+<article><h2>Offline TOTP codes</h2><p>Generate a QR code and scan it with another authenticator. Both devices can generate matching codes offline.</p>
+<div class="paper">Admin console<strong class="otp">••• •••</strong><meter min="0" max="30" value="0" aria-label="Seconds left"></meter><small class="expiry"></small>
+<button class="show-qr" aria-haspopup="dialog">Generate QR code</button></div></article></section>
 <section id="data"><div class="content">
 <div><h2>Your data.<br>Your keys.</h2>
 <div><h3>Local by default</h3><p>Start with an encrypted workspace on your device. Verify your encryption password to reveal or copy saved passwords, private keys and TOTP secrets.</p></div>
@@ -74,4 +77,10 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 <p class="fine">macOS builds use ad hoc signing without notarization. The Android APK uses a debug certificate.　<a href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/SHA256SUMS.txt">SHA256SUMS ↗</a></p>
 </section></main>
 <footer><strong>PocketSSH</strong><a href="https://github.com/firzen/PocketSSH/issues">Report an issue ↗</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></footer>
-</body></html>
+<dialog aria-labelledby="qr-title">
+<h3 id="qr-title">Scan with an authenticator</h3>
+<div id="qr"></div>
+<strong class="otp">••• •••</strong>
+<p>Scan to compare codes. This demo account resets when you reload. Real setup codes contain a secret. Keep them private.</p>
+<form method="dialog"><button autofocus>Close</button></form>
+</dialog></body></html>
