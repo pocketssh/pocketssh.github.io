@@ -91,3 +91,12 @@ async function startAuthenticator() {
   document.addEventListener('visibilitychange', updateCode);
 }
 startAuthenticator();
+
+const screenshotButtons = document.querySelectorAll('#screenshots button');
+screenshotButtons.forEach(button => button.addEventListener('click', () => {
+  screenshotButtons.forEach(item => {
+    const selected = item === button;
+    item.setAttribute('aria-pressed', selected);
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  });
+}));

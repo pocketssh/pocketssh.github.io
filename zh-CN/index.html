@@ -14,7 +14,7 @@
 </head>
 <body>
 <header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
-<a class="extra" href="#workspace">工作区</a><a class="extra" href="#sync">加密同步</a><a class="extra" href="#data">数据与密钥</a>
+<a class="extra" href="#workspace">工作区</a><a class="extra" href="#sync">加密同步</a><a class="extra" href="#screenshots">实机截图</a><a class="extra" href="#data">数据与密钥</a>
 <a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.zh-CN.md">使用指南</a>
 <a href="../">English</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
 <main id="top">
@@ -66,6 +66,27 @@ GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane"
 <article><h2>离线生成动态验证码</h2><p>生成二维码，用另一台设备的验证器扫码。两台设备都能离线生成相同的动态验证码。</p>
 <div class="paper">管理后台<strong class="otp">••• •••</strong><meter min="0" max="30" value="0" aria-label="剩余秒数"></meter><small class="expiry"></small>
 <button class="show-qr" aria-haspopup="dialog">生成二维码</button></div></article></section>
+<section id="screenshots">
+<h2>macOS 实机截图</h2>
+<p>以下截图使用示例数据，在应用运行时截取。点击图片查看原图。</p>
+<div class="providers" role="group" aria-label="实机截图">
+<button aria-pressed="true" aria-controls="shot-database">PostgreSQL</button>
+<button aria-pressed="false" aria-controls="shot-notes">Markdown</button>
+<button aria-pressed="false" aria-controls="shot-auth">验证器</button>
+</div>
+<figure id="shot-database">
+<a href="../screenshots/zh-database.png" target="_blank" rel="noopener"><img loading="lazy" src="../screenshots/zh-database.png" alt="本地 PostgreSQL 数据库的只读查询结果"></a>
+<figcaption>本地 PostgreSQL 数据库的只读查询结果</figcaption>
+</figure>
+<figure id="shot-notes" hidden>
+<a href="../screenshots/zh-notes.png" target="_blank" rel="noopener"><img loading="lazy" src="../screenshots/zh-notes.png" alt="在实时编辑器中查看订单服务排查手册"></a>
+<figcaption>在实时编辑器中查看订单服务排查手册</figcaption>
+</figure>
+<figure id="shot-auth" hidden>
+<a href="../screenshots/zh-auth.png" target="_blank" rel="noopener"><img loading="lazy" src="../screenshots/zh-auth.png" alt="验证器界面，演示账号的验证码已隐藏"></a>
+<figcaption>验证器界面，演示账号的验证码已隐藏</figcaption>
+</figure>
+</section>
 <section id="data"><div class="content">
 <div><h2>数据和密钥，<br>由你掌控。</h2>
 <div><h3>默认保存在本机</h3><p>工作区加密保存在本机。验证加密密码后，可以查看和复制登录密码、SSH 私钥、私钥口令和验证器密钥。</p></div>

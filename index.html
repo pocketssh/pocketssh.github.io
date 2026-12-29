@@ -14,7 +14,7 @@
 </head>
 <body>
 <header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
-<a class="extra" href="#workspace">Workspace</a><a class="extra" href="#sync">Encrypted sync</a><a class="extra" href="#data">Your data</a>
+<a class="extra" href="#workspace">Workspace</a><a class="extra" href="#sync">Encrypted sync</a><a class="extra" href="#screenshots">Screenshots</a><a class="extra" href="#data">Your data</a>
 <a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.md">Guide</a>
 <a href="zh-CN/">简体中文</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
 <main id="top">
@@ -66,6 +66,27 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 <article><h2>Offline TOTP codes</h2><p>Generate a QR code and scan it with another authenticator. Both devices can generate matching codes offline.</p>
 <div class="paper">Admin console<strong class="otp">••• •••</strong><meter min="0" max="30" value="0" aria-label="Seconds left"></meter><small class="expiry"></small>
 <button class="show-qr" aria-haspopup="dialog">Generate QR code</button></div></article></section>
+<section id="screenshots">
+<h2>PocketSSH on macOS</h2>
+<p>Captured in the running app with sample data. Select an image to open it at full size.</p>
+<div class="providers" role="group" aria-label="Screenshots">
+<button aria-pressed="true" aria-controls="shot-database">PostgreSQL</button>
+<button aria-pressed="false" aria-controls="shot-notes">Markdown</button>
+<button aria-pressed="false" aria-controls="shot-auth">Authenticator</button>
+</div>
+<figure id="shot-database">
+<a href="./screenshots/en-database.png" target="_blank" rel="noopener"><img loading="lazy" src="./screenshots/en-database.png" alt="A read-only query on a local PostgreSQL database"></a>
+<figcaption>A read-only query on a local PostgreSQL database</figcaption>
+</figure>
+<figure id="shot-notes" hidden>
+<a href="./screenshots/en-notes.png" target="_blank" rel="noopener"><img loading="lazy" src="./screenshots/en-notes.png" alt="A runbook in the live Markdown editor"></a>
+<figcaption>A runbook in the live Markdown editor</figcaption>
+</figure>
+<figure id="shot-auth" hidden>
+<a href="./screenshots/en-auth.png" target="_blank" rel="noopener"><img loading="lazy" src="./screenshots/en-auth.png" alt="Authenticator with the demo code hidden"></a>
+<figcaption>Authenticator with the demo code hidden</figcaption>
+</figure>
+</section>
 <section id="data"><div class="content">
 <div><h2>Your data.<br>Your keys.</h2>
 <div><h3>Local by default</h3><p>Start with an encrypted workspace on your device. Verify your encryption password to reveal or copy saved passwords, private keys and TOTP secrets.</p></div>
