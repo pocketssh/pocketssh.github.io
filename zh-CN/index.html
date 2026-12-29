@@ -1,16 +1,59 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PocketSSH · 一个工作区，管理日常运维</title>
-<meta name="description" content="SSH, PostgreSQL, Markdown and TOTP for macOS and Android">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketSSH — 随身的服务器运维工作区</title>
+<meta name="description" content="在 Mac 和 Android 上，把 SSH 终端、PostgreSQL、Markdown 便签和动态验证码放进同一个加密工作区。">
+<meta property="og:image" content="https://pocketssh.github.io/pocketssh-banner.png">
+<link rel="alternate" hreflang="en" href="https://pocketssh.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://pocketssh.github.io/zh-CN/">
 <link rel="stylesheet" href="../site.css">
-<body><header><a class="brand" href="../">PocketSSH</a><nav><a href="../" hreflang="en">English</a><a href="https://github.com/firzen/PocketSSH">GitHub</a></nav></header>
-<main><section class="intro"><p class="platform">macOS · Android</p><h1>一个工作区，管理日常运维</h1>
-<p>打开 SSH 终端、查询 PostgreSQL、查阅 Markdown 手册和生成动态验证码，都可以在 PocketSSH 完成。</p>
-<a class="button" href="https://github.com/firzen/PocketSSH/releases/latest">下载 PocketSSH</a></section>
-<img class="hero" src="../pocketssh-banner.png" alt="PocketSSH 的四种项目类型">
-<section class="cards"><article><h2>SSH</h2><p>查看日志、执行命令和传输文件。</p></article><article><h2>PostgreSQL</h2><p>直连数据库或通过 SSH 隧道查询。</p></article><article><h2>Markdown</h2><p>把操作手册和排查记录放在连接旁。</p></article><article><h2>TOTP</h2><p>在本机导入账号，离线生成动态验证码。</p></article></section>
-<section class="detail"><h2>数据和密钥由你掌控</h2><p>资料默认留在本机。你可以选择是否使用自己的 S3、Cloudflare R2 或 OneDrive 加密同步。验证加密密码后，可以查看和复制已保存的凭据。</p></section>
-<figure><img src="../pocketssh-workspace.png" alt="订单排查手册与 SSH、PostgreSQL 和验证器标签页"><figcaption>工作区示意图，展示订单服务的排查手册。</figcaption></figure>
-<section class="detail"><h2>获取 PocketSSH</h2><p>macOS 14+ · Apple Silicon / Intel<br>Android 8+ · ARM64</p><p>添加验证器前，请先升级所有同步设备。</p>
-<a class="button" href="https://github.com/firzen/PocketSSH/releases/latest">安装包和校验值</a></section></main>
-<footer><a href="https://github.com/firzen/PocketSSH">源代码</a><a href="https://github.com/firzen/PocketSSH/issues">反馈</a></footer></body></html>
+<script defer src="../site.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
+<a class="extra" href="#workspace">工作区</a><a class="extra" href="#data">数据与密钥</a>
+<a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.zh-CN.md">使用指南</a>
+<a href="../">English</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><canvas aria-hidden="true"></canvas>
+<div class="intro"><h1>随时连接，<br>随身运维。</h1>
+<p>在 Mac 和 Android 上，把 SSH 终端、PostgreSQL、Markdown 便签和动态验证码放进同一个加密工作区。</p>
+<div class="actions"><a class="primary" href="#download">下载 PocketSSH ↓</a><a href="https://github.com/firzen/PocketSSH/releases/latest">版本说明 ↗</a></div></div>
+<div class="window" id="workspace">
+<div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">交互演示</span></div>
+<div class="inner"><aside><strong>工作区</strong><small>⌄　生产环境</small><button data-tab="0" aria-pressed="true"><s>›_</s>跳板机</button><button data-tab="1" aria-pressed="false"><s>▤</s>订单库</button><button data-tab="2" aria-pressed="false"><s>M</s>排查手册</button><button data-tab="3" aria-pressed="false"><s>◷</s>管理后台</button></aside>
+<div class="work"><div class="tabs"><button data-tab="0" aria-pressed="true"><s>›_</s>SSH</button><button data-tab="1" aria-pressed="false"><s>▤</s>PostgreSQL</button><button data-tab="2" aria-pressed="false"><s>M</s>Markdown</button><button data-tab="3" aria-pressed="false"><s>◷</s>TOTP</button></div>
+<div class="pane" ><pre><b>ops@bastion</b> <i>~</i> $ systemctl status orders-api
+<b>●</b> orders-api.service — Orders API
+  Active: <b>active (running)</b>
+  Memory: 84.2 MB
+
+<b>ops@bastion</b> <i>~</i> $ tail -3 orders.log
+<span>10:14:03</span>  GET  /orders   <b>200</b>   18ms
+<span>10:14:06</span>  POST /orders   <b>201</b>   26ms
+<span>10:14:08</span>  GET  /health   <b>200</b>    4ms
+
+<b>ops@bastion</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
+<i>FROM</i> orders
+<i>GROUP BY</i> status;</pre><table><tr><th>status</th><th>count</th></tr><tr><td>paid</td><td>128</td></tr><tr><td>pending</td><td>4</td></tr><tr><td>failed</td><td>0</td></tr></table></div><div class="pane" hidden><h3>订单服务排查手册</h3><p>✓ 检查接口进程</p><pre>systemctl status orders-api</pre><p>✓ 核对支付状态</p><pre>SELECT status, COUNT(*) FROM orders
+GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane" hidden><div class="code">管理后台<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>示例验证码 · 剩余 18 秒</small></div></div>
+</div></div></div></section>
+<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　连接跳板机查看服务状态。两端都支持 ZMODEM 传输，Mac 还可以从访达拖入文件，通过 SFTP 上传。</p><p hidden><strong>PostgreSQL</strong>　复用跳板机建立 PostgreSQL 隧道。默认只读，当前页查询结果可以导出为 CSV。</p><p hidden><strong>Markdown</strong>　把命令、SQL 和截图放在相关主机旁。实时编辑和源码模式都可以离线使用。</p><p hidden><strong>TOTP</strong>　在本机识别二维码，离线生成动态验证码。请为账号保留独立的备用登录方式。</p></div>
+<section class="pair"><article><h2>随手查阅运维便签</h2><p>在 Mac 上用 Markdown 整理排查步骤。同步到手机后，离线也能查到那条关键命令。</p>
+<div class="paper"><b>订单服务排查手册</b><br>✓ 查看服务日志<code>systemctl status orders-api</code>□ 核对支付状态</div></article>
+<article><h2>离线生成动态验证码</h2><p>在本机识别二维码。登录后台时，点击复制会按当前时间重新计算验证码，离线也能使用。</p>
+<div class="paper">管理后台<strong>482 916</strong><small>示例验证码 · 剩余 18 秒</small></div></article></section>
+<section id="data"><div class="content">
+<div><h2>数据和密钥，<br>由你掌控。</h2>
+<div><h3>默认保存在本机</h3><p>工作区加密保存在本机。验证加密密码后，可以查看和复制登录密码、SSH 私钥、私钥口令和验证器密钥。</p></div>
+<div><h3>同步到自己的存储空间</h3><p>可以选用自己的 S3、Cloudflare R2 或 OneDrive。保存的项目可以跨设备同步。运行中的会话和查询结果只留在原设备上。</p></div>
+</div><figure><a href="../sync.jpg"><img src="../sync.jpg" alt="加密同步设置"></a><figcaption>macOS · 同步设置　<a href="../connection.jpg">查看 SSH 设置 ↗</a></figcaption></figure></div></section>
+<section id="download"><h2>下载 PocketSSH</h2>
+<p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.8.0">v0.8.0 ↗</a>　添加验证器前，请先升级所有同步设备。</p>
+<a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-arm64.zip"><strong>macOS 14+</strong><span>Apple Silicon</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-x86_64.zip"><strong>macOS 14+</strong><span>Intel</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-android-arm64-debug.apk"><strong>Android 8+</strong><span>ARM64</span><b>APK ↓</b></a>
+<p class="fine">macOS 版使用临时签名，未经 Apple 公证。Android 版使用调试证书。　<a href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/SHA256SUMS.txt">SHA256SUMS ↗</a></p>
+</section></main>
+<footer><strong>PocketSSH</strong><a href="https://github.com/firzen/PocketSSH/issues">问题反馈 ↗</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></footer>
+</body></html>

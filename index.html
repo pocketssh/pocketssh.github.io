@@ -1,16 +1,59 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PocketSSH · Daily operations in one workspace</title>
-<meta name="description" content="SSH, PostgreSQL, Markdown and TOTP for macOS and Android">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketSSH — One workspace for server operations</title>
+<meta name="description" content="SSH terminals, PostgreSQL, Markdown notes and TOTP codes in one encrypted workspace for macOS and Android.">
+<meta property="og:image" content="https://pocketssh.github.io/pocketssh-banner.png">
+<link rel="alternate" hreflang="en" href="https://pocketssh.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://pocketssh.github.io/zh-CN/">
 <link rel="stylesheet" href="./site.css">
-<body><header><a class="brand" href="./">PocketSSH</a><nav><a href="zh-CN/" hreflang="zh-CN">简体中文</a><a href="https://github.com/firzen/PocketSSH">GitHub</a></nav></header>
-<main><section class="intro"><p class="platform">macOS · Android</p><h1>Daily operations in one workspace</h1>
-<p>Open an SSH terminal, query PostgreSQL, follow a Markdown runbook and generate a TOTP code without leaving PocketSSH.</p>
-<a class="button" href="https://github.com/firzen/PocketSSH/releases/latest">Download PocketSSH</a></section>
-<img class="hero" src="./pocketssh-banner.png" alt="Four PocketSSH project types">
-<section class="cards"><article><h2>SSH</h2><p>Inspect logs and transfer files.</p></article><article><h2>PostgreSQL</h2><p>Query databases directly or through an SSH tunnel.</p></article><article><h2>Markdown</h2><p>Keep runbooks and troubleshooting notes beside your connections.</p></article><article><h2>TOTP</h2><p>Import accounts locally and generate codes offline.</p></article></section>
-<section class="detail"><h2>Your data and keys stay under your control</h2><p>Data stays on your device by default. Choose whether to use encrypted sync with your own S3, Cloudflare R2 or OneDrive. Use your encryption password to reveal and copy saved credentials.</p></section>
-<figure><img src="./pocketssh-workspace.png" alt="Order service runbook alongside SSH, PostgreSQL and TOTP tabs"><figcaption>Workspace illustration with a sample order-service runbook.</figcaption></figure>
-<section class="detail"><h2>Get PocketSSH</h2><p>macOS 14+ · Apple Silicon / Intel<br>Android 8+ · ARM64</p><p>Upgrade all syncing devices before adding a TOTP account.</p>
-<a class="button" href="https://github.com/firzen/PocketSSH/releases/latest">Installers and checksums</a></section></main>
-<footer><a href="https://github.com/firzen/PocketSSH">Source code</a><a href="https://github.com/firzen/PocketSSH/issues">Feedback</a></footer></body></html>
+<script defer src="./site.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
+<a class="extra" href="#workspace">Workspace</a><a class="extra" href="#data">Your data</a>
+<a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.md">Guide</a>
+<a href="zh-CN/">简体中文</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="hero"><canvas aria-hidden="true"></canvas>
+<div class="intro"><h1>Your servers, <br>within reach.</h1>
+<p>SSH terminals, PostgreSQL, Markdown notes and TOTP codes in one encrypted workspace for macOS and Android.</p>
+<div class="actions"><a class="primary" href="#download">Download PocketSSH ↓</a><a href="https://github.com/firzen/PocketSSH/releases/latest">Release notes ↗</a></div></div>
+<div class="window" id="workspace">
+<div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">Interactive demo</span></div>
+<div class="inner"><aside><strong>Workspace</strong><small>⌄　Production</small><button data-tab="0" aria-pressed="true"><s>›_</s>Bastion</button><button data-tab="1" aria-pressed="false"><s>▤</s>Orders</button><button data-tab="2" aria-pressed="false"><s>M</s>Runbook</button><button data-tab="3" aria-pressed="false"><s>◷</s>Console</button></aside>
+<div class="work"><div class="tabs"><button data-tab="0" aria-pressed="true"><s>›_</s>SSH</button><button data-tab="1" aria-pressed="false"><s>▤</s>PostgreSQL</button><button data-tab="2" aria-pressed="false"><s>M</s>Markdown</button><button data-tab="3" aria-pressed="false"><s>◷</s>TOTP</button></div>
+<div class="pane" ><pre><b>ops@bastion</b> <i>~</i> $ systemctl status orders-api
+<b>●</b> orders-api.service — Orders API
+  Active: <b>active (running)</b>
+  Memory: 84.2 MB
+
+<b>ops@bastion</b> <i>~</i> $ tail -3 orders.log
+<span>10:14:03</span>  GET  /orders   <b>200</b>   18ms
+<span>10:14:06</span>  POST /orders   <b>201</b>   26ms
+<span>10:14:08</span>  GET  /health   <b>200</b>    4ms
+
+<b>ops@bastion</b> <i>~</i> $ <em></em></pre></div><div class="pane" hidden><pre><i>SELECT</i> status, <b>COUNT</b>(*)
+<i>FROM</i> orders
+<i>GROUP BY</i> status;</pre><table><tr><th>status</th><th>count</th></tr><tr><td>paid</td><td>128</td></tr><tr><td>pending</td><td>4</td></tr><tr><td>failed</td><td>0</td></tr></table></div><div class="pane" hidden><h3>Order service checks</h3><p>✓ Check the API process</p><pre>systemctl status orders-api</pre><p>✓ Review payment status</p><pre>SELECT status, COUNT(*) FROM orders
+GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>Example code · 18 seconds left</small></div></div>
+</div></div></div></section>
+<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on a jump host. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Reuse the jump host for a PostgreSQL tunnel. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
+<section class="pair"><article><h2>Markdown runbooks</h2><p>Write a checklist on your Mac. Sync it to your phone and look up the exact command, even offline.</p>
+<div class="paper"><b>Order service checks</b><br>✓ Review server logs<code>systemctl status orders-api</code>□ Verify payment status</div></article>
+<article><h2>Offline TOTP codes</h2><p>Scan a QR code locally. Copy a fresh code when signing in, even without a network connection.</p>
+<div class="paper">Admin console<strong>482 916</strong><small>Example code · 18 seconds left</small></div></article></section>
+<section id="data"><div class="content">
+<div><h2>Your data.<br>Your keys.</h2>
+<div><h3>Local by default</h3><p>Start with an encrypted workspace on your device. Verify your encryption password to reveal or copy saved passwords, private keys and TOTP secrets.</p></div>
+<div><h3>Sync to storage you choose</h3><p>Use your own S3 bucket, Cloudflare R2 or OneDrive. Saved items sync across devices. Active sessions and query results stay on the original device.</p></div>
+</div><figure><a href="./sync.jpg"><img src="./sync.jpg" alt="Encrypted sync settings"></a><figcaption>macOS · Sync settings　<a href="./connection.jpg">View SSH settings ↗</a></figcaption></figure></div></section>
+<section id="download"><h2>Get PocketSSH</h2>
+<p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.8.0">v0.8.0 ↗</a>　Upgrade all syncing devices before adding a TOTP account.</p>
+<a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-arm64.zip"><strong>macOS 14+</strong><span>Apple Silicon</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-x86_64.zip"><strong>macOS 14+</strong><span>Intel</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-android-arm64-debug.apk"><strong>Android 8+</strong><span>ARM64</span><b>APK ↓</b></a>
+<p class="fine">macOS builds use ad hoc signing without notarization. The Android APK uses a debug certificate.　<a href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/SHA256SUMS.txt">SHA256SUMS ↗</a></p>
+</section></main>
+<footer><strong>PocketSSH</strong><a href="https://github.com/firzen/PocketSSH/issues">Report an issue ↗</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></footer>
+</body></html>
