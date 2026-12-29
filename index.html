@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PocketSSH — One workspace for server operations</title>
-<meta name="description" content="SSH terminals, PostgreSQL, Markdown notes and TOTP codes in one encrypted workspace for macOS and Android.">
+<meta name="description" content="SSH terminals, PostgreSQL, MySQL, Markdown notes and TOTP codes in one encrypted workspace for macOS and Android.">
 <meta property="og:image" content="https://pocketssh.github.io/pocketssh-banner.png">
 <link rel="alternate" hreflang="en" href="https://pocketssh.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://pocketssh.github.io/zh-CN/">
@@ -20,7 +20,7 @@
 <main id="top">
 <section class="hero"><canvas aria-hidden="true"></canvas>
 <div class="intro"><h1>Your servers, <br>within reach.</h1>
-<p>Keep SSH hosts, PostgreSQL connections, Markdown notes and TOTP accounts in sync between your Mac and Android device. You choose the cloud storage.</p>
+<p>Keep SSH hosts, PostgreSQL and MySQL connections, Markdown notes and TOTP accounts in sync between your Mac and Android device. You choose the cloud storage.</p>
 <div class="actions"><a class="primary" href="#download">Download PocketSSH ↓</a><a href="#sync">Explore sync ↓</a></div></div>
 <div class="window" id="workspace">
 <div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">Interactive demo</span></div>
@@ -42,7 +42,7 @@
 GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong class="otp">••• •••</strong><meter min="0" max="30" value="0" aria-label="Seconds left"></meter><small class="expiry"></small>
 <button class="show-qr" aria-haspopup="dialog">Generate QR code</button></div></div>
 </div></div></div></section>
-<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on the app server. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Connect to PostgreSQL using a saved SSH connection. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
+<div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on the app server. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL / MySQL</strong>　Connect directly or through an SSH tunnel. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
 <section id="sync">
 <div class="sync-copy">
 <h2>One workspace.<br>Your own cloud.</h2>
@@ -111,9 +111,9 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 <div><h3>What travels between devices?</h3><p>Saved credentials and TOTP secrets sync in encrypted form. Active sessions, query results and SQL drafts stay on the original device. Deletions sync too.</p></div>
 </div><figure><a href="./sync.jpg"><img src="./sync.jpg" alt="Encrypted sync settings"></a><figcaption>macOS · Sync settings　<a href="./connection.jpg">View SSH settings ↗</a></figcaption></figure></div></section>
 <section id="download"><h2>Get PocketSSH</h2>
-<p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.8.0">v0.8.0 ↗</a>　Upgrade all syncing devices before adding a TOTP account.</p>
-<a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-arm64.zip"><strong>macOS 14+</strong><span>Apple Silicon</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-macos-x86_64.zip"><strong>macOS 14+</strong><span>Intel</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/PocketSSH-0.8.0-android-arm64-debug.apk"><strong>Android 8+</strong><span>ARM64</span><b>APK ↓</b></a>
-<p class="fine">macOS builds use ad hoc signing without notarization. The Android APK uses a debug certificate.　<a href="https://github.com/firzen/PocketSSH/releases/download/v0.8.0/SHA256SUMS.txt">SHA256SUMS ↗</a></p>
+<p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.9.0">v0.9.0 ↗</a>　Update all syncing devices to 0.9.0 or later before syncing MySQL connections. TOTP requires 0.8.0 or later.</p>
+<a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.9.0/PocketSSH-0.9.0-macos-arm64.zip"><strong>macOS 14+</strong><span>Apple Silicon</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.9.0/PocketSSH-0.9.0-macos-x86_64.zip"><strong>macOS 14+</strong><span>Intel</span><b>ZIP ↓</b></a><a class="row" href="https://github.com/firzen/PocketSSH/releases/download/v0.9.0/PocketSSH-0.9.0-android-arm64-debug.apk"><strong>Android 8+</strong><span>ARM64</span><b>APK ↓</b></a>
+<p class="fine">macOS builds use ad hoc signing without notarization. The Android APK uses a debug certificate.　<a href="https://github.com/firzen/PocketSSH/releases/download/v0.9.0/SHA256SUMS.txt">SHA256SUMS ↗</a></p>
 </section></main>
 <footer><strong>PocketSSH</strong><a href="https://github.com/firzen/PocketSSH/issues">Report an issue ↗</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></footer>
 <dialog aria-labelledby="qr-title">
