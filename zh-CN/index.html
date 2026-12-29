@@ -13,14 +13,14 @@
 </head>
 <body>
 <header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
-<a class="extra" href="#workspace">工作区</a><a class="extra" href="#data">数据与密钥</a>
+<a class="extra" href="#workspace">工作区</a><a class="extra" href="#sync">加密同步</a><a class="extra" href="#data">数据与密钥</a>
 <a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.zh-CN.md">使用指南</a>
 <a href="../">English</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
 <main id="top">
 <section class="hero"><canvas aria-hidden="true"></canvas>
 <div class="intro"><h1>随时连接，<br>随身运维。</h1>
-<p>在 Mac 和 Android 上，把 SSH 终端、PostgreSQL、Markdown 便签和动态验证码放进同一个加密工作区。</p>
-<div class="actions"><a class="primary" href="#download">下载 PocketSSH ↓</a><a href="https://github.com/firzen/PocketSSH/releases/latest">版本说明 ↗</a></div></div>
+<p>SSH 主机、PostgreSQL 连接、Markdown 便签和验证器账号，在 Mac 与 Android 之间加密同步。云存储由你选择。</p>
+<div class="actions"><a class="primary" href="#download">下载 PocketSSH ↓</a><a href="#sync">了解加密同步 ↓</a></div></div>
 <div class="window" id="workspace">
 <div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">交互演示</span></div>
 <div class="inner"><aside><strong>工作区</strong><small>⌄　生产环境</small><button data-tab="0" aria-pressed="true"><s>›_</s>跳板机</button><button data-tab="1" aria-pressed="false"><s>▤</s>订单库</button><button data-tab="2" aria-pressed="false"><s>M</s>排查手册</button><button data-tab="3" aria-pressed="false"><s>◷</s>管理后台</button></aside>
@@ -41,6 +41,24 @@
 GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane" hidden><div class="code">管理后台<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>示例验证码 · 剩余 18 秒</small></div></div>
 </div></div></div></section>
 <div class="hint" aria-live="polite"><p ><strong>SSH</strong>　连接跳板机查看服务状态。两端都支持 ZMODEM 传输，Mac 还可以从访达拖入文件，通过 SFTP 上传。</p><p hidden><strong>PostgreSQL</strong>　复用跳板机建立 PostgreSQL 隧道。默认只读，当前页查询结果可以导出为 CSV。</p><p hidden><strong>Markdown</strong>　把命令、SQL 和截图放在相关主机旁。实时编辑和源码模式都可以离线使用。</p><p hidden><strong>TOTP</strong>　在本机识别二维码，离线生成动态验证码。请为账号保留独立的备用登录方式。</p></div>
+<section id="sync">
+<div class="sync-copy">
+<h2>同一个工作区，<br>用你自己的云。</h2>
+<p>在 Mac 上保存跳板机和排查手册。同步后，拿起手机就能查阅手册，用保存的凭据新建 SSH 会话。</p>
+<div class="providers" aria-label="存储配置" role="group">
+<button aria-pressed="true" data-provider="0">S3</button><button aria-pressed="false" data-provider="1">Cloudflare R2</button><button aria-pressed="false" data-provider="2">OneDrive</button>
+</div>
+<div class="setup" aria-live="polite">
+<p >填写 HTTPS 端点、区域、存储桶和访问密钥。同步一次修改，确认写入权限。</p><p hidden>使用 R2 存储桶的 S3 API 端点，区域填 auto。访问密钥只需授权给该存储桶。</p><p hidden>填写 Microsoft 应用客户端 ID，通过浏览器登录个人账号。同步文件保存在应用专用文件夹。</p>
+</div>
+<a href="https://github.com/firzen/PocketSSH/blob/main/README.zh-CN.md#加密同步">查看同步指南 ↗</a>
+</div>
+<div class="flow">
+<div class="device"><b>macOS</b><div><span>SSH</span>跳板机</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
+<div class="bridge"><strong>S3</strong><span>⟷</span>加密同步</div>
+<div class="device"><b>Android</b><div><span>SSH</span>跳板机</div><div><span>SQL</span>订单库</div><div><span>MD</span>排查手册</div><div><span>TOTP</span>管理后台</div></div>
+</div>
+</section>
 <section class="pair"><article><h2>随手查阅运维便签</h2><p>在 Mac 上用 Markdown 整理排查步骤。同步到手机后，离线也能查到那条关键命令。</p>
 <div class="paper"><b>订单服务排查手册</b><br>✓ 查看服务日志<code>systemctl status orders-api</code>□ 核对支付状态</div></article>
 <article><h2>离线生成动态验证码</h2><p>在本机识别二维码。登录后台时，点击复制会按当前时间重新计算验证码，离线也能使用。</p>
@@ -48,7 +66,7 @@ GROUP BY status;</pre><p>□ 登录后台核对订单</p></div><div class="pane"
 <section id="data"><div class="content">
 <div><h2>数据和密钥，<br>由你掌控。</h2>
 <div><h3>默认保存在本机</h3><p>工作区加密保存在本机。验证加密密码后，可以查看和复制登录密码、SSH 私钥、私钥口令和验证器密钥。</p></div>
-<div><h3>同步到自己的存储空间</h3><p>可以选用自己的 S3、Cloudflare R2 或 OneDrive。保存的项目可以跨设备同步。运行中的会话和查询结果只留在原设备上。</p></div>
+<div><h3>哪些资料会同步？</h3><p>保存的凭据和验证器密钥会加密同步。运行中的会话、查询结果和 SQL 草稿只留在原设备上。删除操作也会同步到其他设备。</p></div>
 </div><figure><a href="../sync.jpg"><img src="../sync.jpg" alt="加密同步设置"></a><figcaption>macOS · 同步设置　<a href="../connection.jpg">查看 SSH 设置 ↗</a></figcaption></figure></div></section>
 <section id="download"><h2>下载 PocketSSH</h2>
 <p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.8.0">v0.8.0 ↗</a>　添加验证器前，请先升级所有同步设备。</p>

@@ -37,3 +37,14 @@ function landscape() {
   }
 }
 new ResizeObserver(landscape).observe(canvas);
+
+const providers = document.querySelectorAll('[data-provider]');
+const setupNotes = document.querySelectorAll('.setup p');
+const cloudName = document.querySelector('.bridge strong');
+providers.forEach((provider, index) => {
+  provider.addEventListener('click', () => {
+    providers.forEach(item => item.setAttribute('aria-pressed', item === provider));
+    setupNotes.forEach((note, i) => { note.hidden = i !== index; });
+    cloudName.textContent = provider.textContent;
+  });
+});

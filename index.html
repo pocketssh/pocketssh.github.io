@@ -13,14 +13,14 @@
 </head>
 <body>
 <header><nav><a class="brand" href="#top"><s>›_</s>PocketSSH</a>
-<a class="extra" href="#workspace">Workspace</a><a class="extra" href="#data">Your data</a>
+<a class="extra" href="#workspace">Workspace</a><a class="extra" href="#sync">Encrypted sync</a><a class="extra" href="#data">Your data</a>
 <a class="extra" href="https://github.com/firzen/PocketSSH/blob/main/README.md">Guide</a>
 <a href="zh-CN/">简体中文</a><a href="https://github.com/firzen/PocketSSH">GitHub ↗</a></nav></header>
 <main id="top">
 <section class="hero"><canvas aria-hidden="true"></canvas>
 <div class="intro"><h1>Your servers, <br>within reach.</h1>
-<p>SSH terminals, PostgreSQL, Markdown notes and TOTP codes in one encrypted workspace for macOS and Android.</p>
-<div class="actions"><a class="primary" href="#download">Download PocketSSH ↓</a><a href="https://github.com/firzen/PocketSSH/releases/latest">Release notes ↗</a></div></div>
+<p>Keep SSH hosts, PostgreSQL connections, Markdown notes and TOTP accounts in sync between your Mac and Android device. You choose the cloud storage.</p>
+<div class="actions"><a class="primary" href="#download">Download PocketSSH ↓</a><a href="#sync">Explore sync ↓</a></div></div>
 <div class="window" id="workspace">
 <div class="topbar"><span class="lights"></span>PocketSSH<span class="sample">Interactive demo</span></div>
 <div class="inner"><aside><strong>Workspace</strong><small>⌄　Production</small><button data-tab="0" aria-pressed="true"><s>›_</s>Bastion</button><button data-tab="1" aria-pressed="false"><s>▤</s>Orders</button><button data-tab="2" aria-pressed="false"><s>M</s>Runbook</button><button data-tab="3" aria-pressed="false"><s>◷</s>Console</button></aside>
@@ -41,6 +41,24 @@
 GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="pane" hidden><div class="code">Admin console<strong>482 916</strong><meter min="0" max="30" value="18"></meter><small>Example code · 18 seconds left</small></div></div>
 </div></div></div></section>
 <div class="hint" aria-live="polite"><p ><strong>SSH</strong>　Check service health on a jump host. Transfer files through the terminal with ZMODEM, or drag files from Finder to upload over SFTP.</p><p hidden><strong>PostgreSQL</strong>　Reuse the jump host for a PostgreSQL tunnel. Start with a read-only query and export the current page as CSV.</p><p hidden><strong>Markdown</strong>　Keep commands, queries and screenshots beside the hosts they describe. Edit offline in Live or Source mode.</p><p hidden><strong>TOTP</strong>　Scan a QR code locally and generate time-based codes offline. Keep a separate recovery method for your account.</p></div>
+<section id="sync">
+<div class="sync-copy">
+<h2>One workspace.<br>Your own cloud.</h2>
+<p>Save a jump host and a runbook on your Mac. After sync, open the runbook on Android and start a new SSH session with the saved credentials.</p>
+<div class="providers" aria-label="Storage setup" role="group">
+<button aria-pressed="true" data-provider="0">S3</button><button aria-pressed="false" data-provider="1">Cloudflare R2</button><button aria-pressed="false" data-provider="2">OneDrive</button>
+</div>
+<div class="setup" aria-live="polite">
+<p >Use an HTTPS endpoint, region, bucket and access keys. Sync a change to confirm write access.</p><p hidden>Use the S3 API endpoint, region auto and credentials scoped to your R2 bucket.</p><p hidden>Enter your Microsoft application client ID and sign in with a personal account. Files go into the app folder.</p>
+</div>
+<a href="https://github.com/firzen/PocketSSH/blob/main/README.md#encrypted-sync">Sync setup guide ↗</a>
+</div>
+<div class="flow">
+<div class="device"><b>macOS</b><div><span>SSH</span>Bastion</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
+<div class="bridge"><strong>S3</strong><span>⟷</span>Encrypted sync</div>
+<div class="device"><b>Android</b><div><span>SSH</span>Bastion</div><div><span>SQL</span>Orders</div><div><span>MD</span>Runbook</div><div><span>TOTP</span>Admin console</div></div>
+</div>
+</section>
 <section class="pair"><article><h2>Markdown runbooks</h2><p>Write a checklist on your Mac. Sync it to your phone and look up the exact command, even offline.</p>
 <div class="paper"><b>Order service checks</b><br>✓ Review server logs<code>systemctl status orders-api</code>□ Verify payment status</div></article>
 <article><h2>Offline TOTP codes</h2><p>Scan a QR code locally. Copy a fresh code when signing in, even without a network connection.</p>
@@ -48,7 +66,7 @@ GROUP BY status;</pre><p>□ Verify orders in the console</p></div><div class="p
 <section id="data"><div class="content">
 <div><h2>Your data.<br>Your keys.</h2>
 <div><h3>Local by default</h3><p>Start with an encrypted workspace on your device. Verify your encryption password to reveal or copy saved passwords, private keys and TOTP secrets.</p></div>
-<div><h3>Sync to storage you choose</h3><p>Use your own S3 bucket, Cloudflare R2 or OneDrive. Saved items sync across devices. Active sessions and query results stay on the original device.</p></div>
+<div><h3>What travels between devices?</h3><p>Saved credentials and TOTP secrets sync in encrypted form. Active sessions, query results and SQL drafts stay on the original device. Deletions sync too.</p></div>
 </div><figure><a href="./sync.jpg"><img src="./sync.jpg" alt="Encrypted sync settings"></a><figcaption>macOS · Sync settings　<a href="./connection.jpg">View SSH settings ↗</a></figcaption></figure></div></section>
 <section id="download"><h2>Get PocketSSH</h2>
 <p><a href="https://github.com/firzen/PocketSSH/releases/tag/v0.8.0">v0.8.0 ↗</a>　Upgrade all syncing devices before adding a TOTP account.</p>
